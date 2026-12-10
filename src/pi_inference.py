@@ -5,7 +5,7 @@ Takes an image file, or captures a fresh frame from the NoIR camera with
 --capture (needs picamera2 on Raspberry Pi OS Bookworm).
 
 Usage:
-    python3 src/pi_inference.py --image pic.jpg
+    python3 src/pi_inference.py --image images/l.jpg
     python3 src/pi_inference.py --capture
 """
 import argparse
@@ -33,8 +33,8 @@ def capture_frame(path="pic.jpg"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--image", default="pic.jpg")
-    ap.add_argument("--model", default="palm_model.tflite")
+    ap.add_argument("--image", default="capture.jpg")
+    ap.add_argument("--model", default="models/palm_model.tflite")
     ap.add_argument("--capture", action="store_true", help="capture from the Pi camera first")
     ap.add_argument("--no-display", action="store_true")
     args = ap.parse_args()
