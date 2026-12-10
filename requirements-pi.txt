@@ -1,0 +1,4 @@
+opencv-python
+numpy
+tflite-runtime
+# picamera2 is preinstalled on Raspberry Pi OS Bookworm (needed for --capture)
