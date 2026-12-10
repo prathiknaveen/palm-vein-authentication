@@ -1,0 +1,15 @@
+# Dataset and trained models (not included in this repo)
+train/
+*.h5
+*.keras
+*.tflite
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
