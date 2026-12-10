@@ -4,11 +4,15 @@ Contactless biometric recognition using **near-infrared (NIR) palm vein imaging*
 
 > Engineering Clinics project, VIT-AP University, under the guidance of **Sucharitha M.**
 
-| Left palm detected | Right palm detected |
+| Left palm | Right palm |
 |---|---|
-| ![Left palm demo](images/demo_left_palm.jpg) | ![Right palm demo](images/demo_right_palm.jpg) |
+| ![Left palm capture](images/l.jpg) | ![Right palm capture](images/r.jpg) |
 
-*Live run: the vein pattern goes through preprocessing and the model labels the palm.*
+| Extracted vein pattern | Extracted vein pattern |
+|---|---|
+| ![Vein pattern 1](images/pic.jpg) | ![Vein pattern 2](images/pic1.jpg) |
+
+*Palm captures from the camera (top) and the vein patterns extracted from them (bottom).*
 
 ---
 
@@ -47,8 +51,13 @@ src/
   test.py            CNN + geometry check on a PC         (report: test.py)
   convert_tflite.py  Keras -> TFLite conversion           (report: ras_train.py)
   pi_inference.py    TFLite inference on the Raspberry Pi (report: ras_test.py)
-images/              demo screenshots
+models/
+  palm_model.tflite  trained model, ready for the Pi (3.3 MB)
+images/              sample palm captures and extracted vein patterns
+original_scripts/    the scripts exactly as first run in the project
 ```
+
+The `src/` scripts are cleaned-up versions of the ones in `original_scripts/`. One real fix: the original `ras_test.py` skipped histogram equalisation, so the Pi was feeding the model differently from how it was trained. `src/pi_inference.py` now uses the same `preprocess()` as training.
 
 ## Getting started
 
@@ -58,21 +67,21 @@ images/              demo screenshots
 pip install -r requirements.txt
 # dataset: train/left/*.jpg and train/right/*.jpg
 python src/train.py --data train --epochs 25
-python src/test.py --image sample.jpg
-python src/convert_tflite.py
+python src/test.py --image images/l.jpg
+python src/convert_tflite.py          # writes models/palm_model.tflite
 ```
 
 ### 2. Run on the Raspberry Pi
 
-Copy `palm_model.tflite` and the `src/` folder to the Pi, then:
+The trained TFLite model is included in `models/`, so you can skip training and run it straight away. Clone the repo on the Pi, then:
 
 ```bash
 pip install -r requirements-pi.txt
-python3 src/pi_inference.py --image pic.jpg
+python3 src/pi_inference.py --image images/l.jpg
 python3 src/pi_inference.py --capture      # capture straight from the NoIR camera
 ```
 
-> The dataset and trained model files are not included (see `.gitignore`).
+> The training dataset and the full Keras model (`palm_model.h5`, ~40 MB) are not in the repo.
 
 ## Tech stack
 
