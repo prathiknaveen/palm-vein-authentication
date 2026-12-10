@@ -5,7 +5,7 @@ Combines the CNN prediction with a simple geometry check: if the CNN is
 less than 70% confident, the brightness-distribution check decides.
 
 Usage:
-    python src/test.py --image l.jpg --model palm_model.h5
+    python src/test.py --image images/l.jpg --model palm_model.h5
 """
 import argparse
 import sys
@@ -26,7 +26,7 @@ def geometry_check(img):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--image", default="l.jpg")
+    ap.add_argument("--image", default="images/l.jpg")
     ap.add_argument("--model", default="palm_model.h5")
     ap.add_argument("--threshold", type=float, default=0.7)
     ap.add_argument("--no-display", action="store_true")
