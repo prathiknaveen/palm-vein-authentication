@@ -1,8 +1,10 @@
-# Dataset and trained models (not included in this repo)
+# Dataset and large Keras models (not included in this repo)
 train/
 *.h5
 *.keras
 *.tflite
+# ...but keep the deployable TFLite model
+!models/palm_model.tflite
 
 # Python
 __pycache__/
